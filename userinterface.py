@@ -24,7 +24,7 @@ from droids import (
 class UserInterface:
     """Do I/O with the user"""
 
-    MAX_MENU_CHOICES = 3
+    MAX_MENU_CHOICES = 5
 
     def __init__(self, droid_collection):
         """Constructor"""
@@ -40,7 +40,9 @@ class UserInterface:
         print_info("What would you like to do?")
         print("1. Add a new droid to the system")
         print("2. Print the list of droids out")
-        print("3. Exit the program")
+        print("3. Sort droids by category")
+        print("4. Sort droids by total cost")
+        print("5. Exit the program")
         print()
 
     def display_exit_message(self):

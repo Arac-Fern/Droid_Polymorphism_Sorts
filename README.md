@@ -1,7 +1,7 @@
 # Assignment 4 - Stacks, Queues, and Merge Sort. Project uses Assignment 3 solution.
 
 ## Author
-
+Aracely F
 
 
 ## Description

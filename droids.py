@@ -348,3 +348,74 @@ class DroidCollection:
             return_string += f"{os.linesep}"
         # Return completed string.
         return return_string
+
+    def create_dunder_methods(self):
+        """Creates droids in droid collection for testing"""
+
+        self.add_astromech(
+            "Carbonite",
+            "Blue",
+            True,
+            False,
+            True,
+            True,
+            8,
+        )
+
+        self.add_janitor(
+            "Vanadium",
+            "Blue",
+            True,
+            False,
+            False,
+            True,
+            True,
+        )
+
+        self.add_utility(
+            "Quadranium",
+            "Red",
+            False,
+            True,
+            True,
+        )
+
+        self.add_janitor(
+            "Vanadium",
+            "Green",
+            False,
+            True,
+            True,
+            False,
+            True,
+        )
+
+        self.add_protocol(
+            "Tears Of A Jedi",
+            "Red",
+            9,
+        )
+
+        self.add_utility(
+            "Carbonite",
+            "White",
+            True,
+            True,
+            False,
+        )
+
+        self.add_astromech(
+            "Vanadium",
+            "White",
+            False,
+            False,
+            True,
+            True,
+            3,
+        )
+
+        self.add_protocol(
+            "Quadranium",
+            "Blue",
+            20,
+        )
