@@ -1,4 +1,4 @@
-"""Module for merge sort"""
+"""Merge sort Module"""
 
 # Aracely F
 # CIS 226

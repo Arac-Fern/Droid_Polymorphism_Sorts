@@ -19,11 +19,11 @@ def main(*args):
     # Create a new instance of droid collection
     droid_collection = DroidCollection()
 
-    # Create a new instance of the user interface
-    user_interface = UserInterface(droid_collection)
-
     # Dummy data for droid collection
     droid_collection.create_dunder_methods()
+
+    # Create a new instance of the user interface
+    user_interface = UserInterface(droid_collection)
 
     # Display greeting to user
     user_interface.display_greeting()
@@ -40,7 +40,7 @@ def main(*args):
         elif choice == 2:
             user_interface.print_droid_list()
         elif choice == 3:  # FIXME!!!
-            pass
+            user_interface.sort_by_model()
         elif choice == 4:  # FIXME!!!
             pass
         # Re-prompt for input

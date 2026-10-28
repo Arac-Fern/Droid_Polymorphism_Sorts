@@ -12,6 +12,10 @@ from colors import (
     print_success,
     print_warning,
 )
+from datastructures import (
+    Queue,
+    Stack,
+)
 from droids import (
     AstromechDroid,
     Droid,
@@ -109,6 +113,19 @@ class UserInterface:
             print_warning("Droid addition canceled.")
             print()
             return
+
+    def sort_by_model(self):
+        """Sort droids by model"""
+
+        # Create an instance of stack for each droid type
+        protocol_stack = Stack
+        utility_stack = Stack
+        janitor_stack = Stack
+        astromech_stack = Stack
+
+        # Match each droid's model to a stack FIXME!!!
+
+        # Add queue FIXME!!!
 
     def get_menu_choice(self, max_choice, menu_function):
         """Prompt user for a menu choice"""
