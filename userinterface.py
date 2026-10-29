@@ -117,15 +117,28 @@ class UserInterface:
     def sort_by_model(self):
         """Sort droids by model"""
 
-        # Create an instance of stack for each droid type
-        protocol_stack = Stack
-        utility_stack = Stack
-        janitor_stack = Stack
-        astromech_stack = Stack
+        # Create an instance of Stack for each droid type
+        protocol_stack = Stack()
+        utility_stack = Stack()
+        janitor_stack = Stack()
+        astromech_stack = Stack()
+        # Create instance of Queue
+        queue = Queue()
 
         # Match each droid's model to a stack FIXME!!!
+        for droid in self.droid_collection._collection:
+            if isinstance(droid, ProtocolDroid):
+                protocol_stack.push(droid)
+            elif isinstance(droid, UtilityDroid):
+                utility_stack.push(droid)
+            elif isinstance(droid, JanitorDroid):
+                janitor_stack.push(droid)
+            elif isinstance(droid, AstromechDroid):
+                astromech_stack.push(droid)
 
-        # Add queue FIXME!!!
+        # Add each stack to queue FIXME!!!
+
+        # Replace droid collection with queue FIXME!!!
 
     def get_menu_choice(self, max_choice, menu_function):
         """Prompt user for a menu choice"""
