@@ -39,7 +39,7 @@ def main(*args):
         # Else if 2, print list
         elif choice == 2:
             user_interface.print_droid_list()
-        elif choice == 3:  # FIXME!!!
+        elif choice == 3:
             user_interface.sort_by_model()
         elif choice == 4:  # FIXME!!!
             pass

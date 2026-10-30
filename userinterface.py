@@ -114,32 +114,6 @@ class UserInterface:
             print()
             return
 
-    def sort_by_model(self):
-        """Sort droids by model"""
-
-        # Create an instance of Stack for each droid type
-        protocol_stack = Stack()
-        utility_stack = Stack()
-        janitor_stack = Stack()
-        astromech_stack = Stack()
-        # Create instance of Queue
-        queue = Queue()
-
-        # Match each droid's model to a stack FIXME!!!
-        for droid in self.droid_collection._collection:
-            if isinstance(droid, ProtocolDroid):
-                protocol_stack.push(droid)
-            elif isinstance(droid, UtilityDroid):
-                utility_stack.push(droid)
-            elif isinstance(droid, JanitorDroid):
-                janitor_stack.push(droid)
-            elif isinstance(droid, AstromechDroid):
-                astromech_stack.push(droid)
-
-        # Add each stack to queue FIXME!!!
-
-        # Replace droid collection with queue FIXME!!!
-
     def get_menu_choice(self, max_choice, menu_function):
         """Prompt user for a menu choice"""
         menu_function()
@@ -149,6 +123,57 @@ class UserInterface:
             menu_function()
             choice = self._get_int()
         return choice
+
+    def sort_by_model(self):
+        """Sort droids by model"""
+        print()
+        if self.droid_collection.is_empty():
+            print_warning("Nothing to sort.")
+            print()
+        else:
+            print_success("Sorting droids...")
+            self._model_sort()
+            print()
+
+    def _model_sort(self):
+        """Sorts droid_collection by model"""
+
+        # Create an instance of Stack for each droid type
+        protocol_stack = Stack()
+        utility_stack = Stack()
+        janitor_stack = Stack()
+        astromech_stack = Stack()
+        # Create instance of Queue
+        queue = Queue()
+
+        # Match each droid's model to a stack
+        for droid in self.droid_collection._collection:
+            if isinstance(droid, JanitorDroid):
+                janitor_stack.push(droid)
+            elif isinstance(droid, AstromechDroid):
+                astromech_stack.push(droid)
+            elif isinstance(droid, UtilityDroid):
+                utility_stack.push(droid)
+            elif isinstance(droid, ProtocolDroid):
+                protocol_stack.push(droid)
+
+        # Add each stack to queue
+        while protocol_stack._head is not None:
+            queue.pnqueue(protocol_stack.pop())
+        while utility_stack._head is not None:
+            queue.pnqueue(utility_stack.pop())
+        while janitor_stack._head is not None:
+            queue.pnqueue(janitor_stack.pop())
+        while astromech_stack._head is not None:
+            queue.pnqueue(astromech_stack.pop())
+
+        # Create temporary collection to hold sorted version
+        temp_collection = []
+        # Add each node of queue to temp_collection
+        while queue._head is not None:
+            temp_collection.append(queue.dequeue())
+        # Replace droid_collection with the sorted version
+        self.droid_collection._collection = temp_collection
 
     def _display_model_selection_menu(self):
         """Display model selection menu"""
