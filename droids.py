@@ -66,7 +66,6 @@ class Droid(AbstractDroid, ABC):
     @abstractmethod
     def calculate_total_cost(self):
         """Calculate the total cost and store it in the total_cost attribute"""
-        self.total_cost = self.MODEL_COST + self._get_material_cost() + self._get_color_cost()
 
     @abstractmethod
     def _droid_info_str(self):
@@ -106,6 +105,19 @@ class Droid(AbstractDroid, ABC):
             raise ValueError("Unknown color")
 
         return color_cost
+
+    # Create override comparison methods. FIXME!!!
+    def __lt__(self, other):
+        return self.total_cost < other.total_cost
+
+    def __le__(self, other):
+        return self.total_cost <= other.total_cost
+
+    def __gt__(self, other):
+        return self.total_cost > other.total_cost
+
+    def __ge__(self, other):
+        return self.total_cost >= other.total_cost
 
 
 class ProtocolDroid(Droid):
@@ -395,7 +407,10 @@ class DroidCollection:
     def _price_sort(self):
         """Sort droid_collection by price"""
 
-        self._merge_sort.price_sort(self._collection)
+        # Ensure that the droids have a total cost before sorting by it
+        for droid in self._collection:
+            droid.calculate_total_cost()
+        self._merge_sort.sort(self._collection)  # FIXME!!!
 
     def create_dunder_methods(self):
         """Creates droids in droid collection for testing"""

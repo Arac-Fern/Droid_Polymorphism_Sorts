@@ -106,11 +106,11 @@ Be sure to think about what the time complexity for the bucket sort will be. Thi
 | **Total**                                  | **100**|
 
 ## Outside Resources Used
-
+--None
 
 
 ## Known Problems, Issues, And/Or Errors in the Program
-
+--Sort by total cost will not work
 
 
 <br/><br/><br/><br/><br/><br/><br/><br/>
