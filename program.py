@@ -42,7 +42,7 @@ def main(*args):
         elif choice == 3:
             user_interface.sort_by_model()
         elif choice == 4:  # FIXME!!!
-            pass
+            user_interface.sort_by_price()
         # Re-prompt for input
         choice = user_interface.get_menu_choice(5, user_interface.display_main_menu)
 

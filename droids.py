@@ -10,6 +10,8 @@ from abc import ABC, abstractmethod
 
 # First party imports
 from abstract_droid import AbstractDroid
+from datastructures import Queue, Stack
+from mergesort import MergeSort
 
 
 class Droid(AbstractDroid, ABC):
@@ -277,6 +279,7 @@ class DroidCollection:
     def __init__(self):
         """Constructor"""
         self._collection = []
+        self._merge_sort = MergeSort()
 
     def add_protocol(self, material, color, number_of_languages):
         """Add protocol droid to internal collection"""
@@ -348,6 +351,51 @@ class DroidCollection:
             return_string += f"{os.linesep}"
         # Return completed string.
         return return_string
+
+    def _model_sort(self):
+        """Sorts droid_collection by model"""
+
+        # Create an instance of Stack for each droid type
+        protocol_stack = Stack()
+        utility_stack = Stack()
+        janitor_stack = Stack()
+        astromech_stack = Stack()
+        # Create instance of Queue
+        queue = Queue()
+
+        # Match each droid's model to a stack
+        for droid in self._collection:
+            if isinstance(droid, JanitorDroid):
+                janitor_stack.push(droid)
+            elif isinstance(droid, AstromechDroid):
+                astromech_stack.push(droid)
+            elif isinstance(droid, UtilityDroid):
+                utility_stack.push(droid)
+            elif isinstance(droid, ProtocolDroid):
+                protocol_stack.push(droid)
+
+        # Add each stack to queue
+        while protocol_stack._head is not None:
+            queue.enqueue(protocol_stack.pop())
+        while utility_stack._head is not None:
+            queue.enqueue(utility_stack.pop())
+        while janitor_stack._head is not None:
+            queue.enqueue(janitor_stack.pop())
+        while astromech_stack._head is not None:
+            queue.enqueue(astromech_stack.pop())
+
+        # Create temporary collection to hold sorted version
+        temp_collection = []
+        # Add each node of queue to temp_collection
+        while queue._head is not None:
+            temp_collection.append(queue.dequeue())
+        # Replace droid_collection with the sorted version
+        self._collection = temp_collection
+
+    def _price_sort(self):
+        """Sort droid_collection by price"""
+
+        self._merge_sort.price_sort(self._collection)
 
     def create_dunder_methods(self):
         """Creates droids in droid collection for testing"""

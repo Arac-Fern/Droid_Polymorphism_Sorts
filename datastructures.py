@@ -103,7 +103,7 @@ class Queue:
         """Property for size"""
         return self._size
 
-    def pnqueue(self, data):
+    def enqueue(self, data):
         """Add a new element to the back of the linked list."""
         # Make pointer to the tail called old tail
         old_tail = self._tail
