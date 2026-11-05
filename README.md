@@ -110,7 +110,7 @@ Be sure to think about what the time complexity for the bucket sort will be. Thi
 
 
 ## Known Problems, Issues, And/Or Errors in the Program
---Sort by total cost will not work
+--None
 
 
 <br/><br/><br/><br/><br/><br/><br/><br/>

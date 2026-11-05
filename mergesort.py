@@ -18,7 +18,7 @@ class MergeSort:
         self._sort(iterable, 0, len(iterable) - 1)
 
     def _sort(self, iterable, lo, hi):
-        """Divide iterable then sort the parts"""
+        """Merge sort a[lo..hi] using auxiliary array aux[lo..hi]"""
         # Base case
         if hi <= lo:
             return
@@ -31,16 +31,23 @@ class MergeSort:
         self._merge(iterable, lo, mid, hi)
 
     def _merge(self, iterable, lo, mid, hi):  # FIXME!!!
-        """Merge parts in sorted order"""
+        """Merge iterable[lo..mid] with iterable[mid+1..hi] using aux[lo..hi]"""
         for k in range(lo, hi + 1):
             self._aux[k] = iterable[k]
 
         i = lo
-        j = hi
+        j = mid + 1
         for k in range(lo, hi + 1):
-            if i > mid:
+            if i > mid:  # Index past left sub array max index
                 iterable[k] = self._aux[j]
                 j += 1
-            elif j > mid:
+            elif j > hi:  # Index past left sub array max index
                 iterable[k] = self._aux[i]
                 i += 1
+            elif self._aux[j] < self._aux[i]:  # Compare
+                iterable[k] = self._aux[j]
+                j += 1
+            else:
+                iterable[k] = self._aux[i]
+                i += 1
+        return

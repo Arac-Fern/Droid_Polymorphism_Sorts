@@ -41,7 +41,7 @@ def main(*args):
             user_interface.print_droid_list()
         elif choice == 3:
             user_interface.sort_by_model()
-        elif choice == 4:  # FIXME!!!
+        elif choice == 4:
             user_interface.sort_by_price()
         # Re-prompt for input
         choice = user_interface.get_menu_choice(5, user_interface.display_main_menu)

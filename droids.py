@@ -355,7 +355,8 @@ class DroidCollection:
             # an polymorphism, the program will automatically know which version
             # of calculate_total_cost it needs to call based on which particular
             # type it is looking at during the for loop.
-            droid.calculate_total_cost()
+            if droid.total_cost == 0:  # Avoid repeated calc
+                droid.calculate_total_cost()
             # Create the string now that the total cost has been calculated
             return_string += f"****************************{os.linesep}"
             return_string += f"{str(droid)}{os.linesep}"
@@ -409,7 +410,8 @@ class DroidCollection:
 
         # Ensure that the droids have a total cost before sorting by it
         for droid in self._collection:
-            droid.calculate_total_cost()
+            if droid.total_cost == 0:
+                droid.calculate_total_cost()
         self._merge_sort.sort(self._collection)  # FIXME!!!
 
     def create_dunder_methods(self):
