@@ -1,11 +1,9 @@
 """Program code"""
 
 # David Barnes
-# CIS 226
 # 05-28-26
 
 # Aracely F
-# CIS 226
 # Oct. 26, 2026
 
 # First party imports

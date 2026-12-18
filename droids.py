@@ -1,7 +1,6 @@
 """Droid classes"""
 
 # David Barnes
-# CIS 226
 # 05-28-26
 
 # Standard library imports

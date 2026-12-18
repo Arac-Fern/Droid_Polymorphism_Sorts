@@ -1,7 +1,6 @@
 """Data structures Module"""
 
 # Aracely F
-# CIS 226
 # Oct. 26, 2026
 
 
